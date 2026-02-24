@@ -37,6 +37,7 @@ public:
 	MyString():MyString(16){}
 	MyString(int size) :size_(size), data_(new char[size_+1]) {}
 
+
 	MyString(const char* str)
 	{
 		size_ = ::strlen(str);
@@ -44,11 +45,48 @@ public:
 		::memcpy(data_, str, size_);
 	}
 
+
 	~MyString() {
 		if (data_){
 			delete[]data_;
 		}
 	}
+
+	MyString(const MyString& other) {
+
+		size_ = other.size_;
+		data_ = new char[size_ + 1] {};
+		::memcpy(data_, other.data_, size_);
+
+	}
+	
+	MyString& operator=(const MyString& other);
+	// правило трех - если требуется деструктор,
+	// конструктор копирования или оператор присваивания
+	//копированием для управление ресурсами то нужно реализовать все три
+	//
+
+
+	//правило пяти - если в программе требуется перенос данных 
+	// через конструктор переноса либо присваивание переносом то нужно 
+	// реализовать все пять блоков
+	// (3 из правила трех + конструктор переноса + присваивания переносом)
+	//
+
+	MyString(MyString&& other) {
+		size_ = 0;
+		data_ = nullptr;
+		std::swap(size_, other.size_);
+		std::swap(data_, other.data_);
+	}
+
+	MyString& operator=(MyString&& other) 
+	{
+		std::swap(size_, other.size_);
+		std::swap(data_, other.data_);
+	}
+
+
 
 	//перегрузка методом класса не подходит 
 	// для обоюдного использования оператора нужна дружественная функция
